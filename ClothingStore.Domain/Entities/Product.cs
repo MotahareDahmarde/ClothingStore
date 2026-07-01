@@ -1,35 +1,17 @@
-﻿using ClothingStore.Domain.Common;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ClothingStore.Domain.Common;
 
-namespace ClothingStore.Domain.Entities
+namespace ClothingStore.Domain.Entities;
+
+public class Product : BaseEntity
 {
-    public class Product : BaseEntity
-    {
-        public string Name { get; set; } = string.Empty;
-
-        public string Description { get; set; } = string.Empty;
-
-        public decimal Price { get; set; }
-
-        public int StockQuantity { get; set; }
-
-        public string Brand { get; set; } = string.Empty;
-
-        public string Color { get; set; } = string.Empty;
-
-        public string Size { get; set; } = string.Empty;
-
-        public bool IsActive { get; set; } = true;
-
-        public int CategoryId { get; set; }
-
-        public Category Category { get; set; } = null!;
-
-        public ICollection<ProductImage> Images { get; set; }
-            = new List<ProductImage>();
-    }
+    public string Name { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+    public bool IsActive { get; set; } = true;
+    public int CategoryId { get; set; }
+    public Category Category { get; set; } = null!;
+    public int BrandId { get; set; }
+    public Brand Brand { get; set; } = null!;
+    public ICollection<ProductImage> Images { get; set; } = new List<ProductImage>();
+    public ICollection<ProductVariant> Variants { get; set; } = new List<ProductVariant>();
 }
